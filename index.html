@@ -1,0 +1,56 @@
+
+<style>
+    .dashboard { display: grid; grid-template-columns: 250px 1fr; height: 100vh; }
+    .sidebar { background: #181818; padding: 20px; }
+    .main-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding: 20px; }
+    .card { background: #222; border-radius: 12px; padding: 20px; border: 1px solid #333; }
+    .btn-group { display: flex; flex-direction: column; gap: 10px; }
+    .status-on { background: #2980b9; color: white; padding: 10px; border: none; }
+    .status-off { background: #c0392b; color: white; padding: 10px; border: none; }
+</style>
+<div class="dashboard">
+    <div class="sidebar glass">
+        <h2>Admin Panel</h2>
+        <p>Welcome, Admin</p>
+        <hr border="1" color="#333">
+        <nav>
+            <p>📊 Dashboard</p>
+            <p>📁 Files</p>
+            <p>⚙️ Settings</p>
+        </nav>
+    </div>
+    <div class="main-grid">
+        <div class="card glass">
+            <h3>Analytics</h3>
+            <p>Weekly Views: <b id="views">1,287</b></p>
+            <p>Total Downloads: <b id="downloads">1,564</b></p>
+        </div>
+        <div class="card glass">
+            <h3>Server Status</h3>
+            <p>Status: <span style="color:lime">Online ●</span></p>
+            <div class="btn-group">
+                <button class="status-on" onclick="dbSet('main','on')">MAIN / ON</button>
+                <button class="status-off" onclick="dbSet('main','off')">MAIN / OFF</button>
+                <button class="status-off" onclick="dbSet('404','on')">404 / ON</button>
+                <button class="status-off" onclick="dbSet('404','off')">404 / OFF</button>
+            </div>
+        </div>
+        <div class="card glass">
+            <h3>Music Manager</h3>
+            <input type="text" id="musicUrl" placeholder="https://example.com/music.mp3">
+            <button class="neon-btn" style="margin-top:10px" onclick="updateMusic()">Update Music</button>
+            <h3 style="margin-top:20px;">Public Site Theme</h3>
+            <select id="theme">
+                <option>Dragon Theme</option>
+                <option>Anakonda Theme</option>
+            </select>
+        </div>
+        <div class="card glass" style="grid-column: span 2;">
+            <h3>Download Button Maint & Link Update</h3>
+            <input type="text" id="pName" placeholder="Button Name">
+            <input type="text" id="pLink" placeholder="URL">
+            <button class="neon-btn" onclick="addLink()">ADD TO PUBLIC SITE</button>
+            <div id="adminLinkList" style="margin-top:20px;"></div>
+        </div>
+    </div>
+</div>
